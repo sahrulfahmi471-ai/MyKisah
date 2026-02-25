@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Kisah</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Georgia',serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#f0f2f5;
+  color:#2a2a2a;
+  overflow-x:hidden;
+}
+
+/* INTRO */
+#intro{
+  position:fixed;
+  inset:0;
+  background:#012c26; /* warna intro */
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#ffffff;
+  letter-spacing:4px;
+  font-size:16px;
+  z-index:9999;
+  animation:fadeOut 2.5s ease 2.5s forwards;
+}
+
+@keyframes fadeOut{
+  to{opacity:0;visibility:hidden;}
+}
+
+/* LOGIN */
+#login{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  background: url("https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=2000&q=80") center/cover no-repeat;
+  text-align:center;
+}
+
+.login-character{
+  margin-bottom:25px;
+  animation:float 4s ease-in-out infinite, glow 3s ease-in-out infinite alternate;
+}
+
+.login-character img{
+  width:150px;
+  height:auto;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+  100%{transform:translateY(0);}
+}
+
+@keyframes glow{
+  from{filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));}
+  to{filter: drop-shadow(0 15px 35px rgba(0,128,111,0.6));}
+}
+
+input{
+  padding:12px 22px;
+  border:none;
+  border-radius:30px;
+  background:rgba(255,255,255,0.25);
+  color:#2a2a2a;
+  text-align:center;
+  backdrop-filter:blur(12px);
+  outline:none;
+  font-weight:bold;
+}
+
+button{
+  margin-top:15px;
+  padding:10px 25px;
+  border:none;
+  border-radius:30px;
+  background:#00806f; /* tombol */
+  color:#ffffff;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#005748;
+  transform:scale(1.05);
+}
+
+/* MAIN */
+#main{
+  display:none;
+  max-width:1100px;
+  margin:auto;
+  padding:100px 20px;
+  animation:fadeMain 1.2s ease forwards;
+}
+
+@keyframes fadeMain{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.bigName{
+  font-size:40px;
+  text-align:center;
+  color:#012c26;
+  margin-bottom:10px;
+}
+
+.stats{
+  text-align:center;
+  margin-bottom:50px;
+  color:#2a2a2a;
+  font-size:14px;
+}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:#ffffff;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 8px 25px rgba(0,0,0,0.12);
+  cursor:pointer;
+  transition:0.4s;
+  text-align:center;
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:200px;
+}
+
+.card:hover{
+  transform:translateY(-8px) scale(1.03);
+  box-shadow:0 12px 40px rgba(0,0,0,0.2);
+}
+
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:15px;
+  margin-bottom:10px;
+}
+
+.card p{
+  padding:12px 0 0 0;
+  font-size:13px;
+  color:#2a2a2a;
+  text-align:center;
+  flex-grow:1;
+}
+
+/* SECRET LETTER */
+.secret-wrapper{
+  margin-top:150px;
+  display:flex;
+  justify-content:center;
+  opacity:0;
+  transform:translateY(60px);
+  transition:1.2s ease;
+}
+
+.secret-wrapper.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.secret-letter{
+  max-width:750px;
+  padding:55px 45px;
+  border-radius:28px;
+  background:#eef2e1;
+  border:1px solid #012c26;
+  box-shadow:
+    0 0 40px rgba(1,44,38,0.15),
+    0 0 80px rgba(1,44,38,0.08);
+  position:relative;
+  overflow:hidden;
+}
+
+.secret-letter h3{
+  text-align:center;
+  margin-bottom:35px;
+  font-size:22px;
+  letter-spacing:2px;
+  color:#012c26;
+  text-transform:uppercase;
+}
+
+.secret-letter p{
+  white-space:pre-line;
+  line-height:2;
+  font-size:15px;
+  text-align:center;
+  color:#2a2a2a;
+}
+
+/* POPUP */
+#popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.35);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  visibility:hidden;
+  opacity:0;
+  transition:0.3s;
+  z-index:999;
+}
+
+#popup.active{
+  visibility:visible;
+  opacity:1;
+}
+
+.popup-content{
+  background:#eef2e1;
+  padding:30px;
+  border-radius:20px;
+  max-width:400px;
+  text-align:center;
+  box-shadow:0 10px 40px rgba(0,0,0,0.15);
+}
+</style>
+</head>
+<body>
+
+<div id="intro">My Kisah</div>
+
+<div id="login">
+  <div class="login-character">
+    <img src="bear.jpg" alt="Cute Bear">
+  </div>
+  <h2 style="margin-bottom:15px;">Enter Our Password</h2>
+  <input type="password" id="pass" placeholder="Password">
+  <button onclick="checkPass()">Enter</button>
+</div>
+
+<div id="main">
+
+  <div class="bigName">NUFUS AULIA</div>
+  <div class="stats" id="stats"></div>
+
+  <!-- GALLERY -->
+  <div class="gallery">
+    <div class="card" onclick="showMessage(0)"><img src="foto1.jpg"><p>The beginning.</p></div>
+    <div class="card" onclick="showMessage(1)"><img src="foto2.jpg"><p>Still choosing you.</p></div>
+    <div class="card" onclick="showMessage(2)"><img src="foto3.jpg"><p>Growing together.</p></div>
+    <div class="card" onclick="showMessage(3)"><img src="foto4.jpg"><p>My favorite person.</p></div>
+    <div class="card" onclick="showMessage(4)"><img src="foto5.jpg"><p>Through everything.</p></div>
+    <div class="card" onclick="showMessage(5)"><img src="foto6.jpg"><p>Still here.</p></div>
+    <div class="card" onclick="showMessage(6)"><img src="foto7.jpg"><p>Every version of us.</p></div>
+    <div class="card" onclick="showMessage(7)"><img src="foto8.jpg"><p>Forever story.</p></div>
+  </div>
+
+  <!-- SECRET LETTER -->
+  <div class="secret-wrapper">
+    <div class="secret-letter">
+      <h3>A Letter For You</h3>
+      <p>
+        Aku tidak pernah menjanjikan hubungan yang sempurna.  
+        Aku tahu kita sama-sama manusia, sama-sama punya lelah, punya ego, dan punya hari yang tidak selalu mudah.  
+        Tapi satu hal yang selalu ingin aku jaga adalah niatku untuk tetap tinggal dan tetap berusaha.
+
+        Bersama ayangg, aku belajar bahwa cinta bukan hanya tentang bahagia.  
+        Cinta adalah tentang memilih. setiap hari, bahkan ketika keadaan tidak selalu ramah.  
+        Tetap menggenggam tangan yang sama, walaupun dunia terasa sedikit berat.
+
+        Jika suatu hari kita lupa bagaimana caranya tertawa,  
+        ingat saja kita pernah duduk berdua dan merasa cukup hanya dengan saling melihat.  
+        Ingat bahwa kita pernah merasa dunia tidak terlalu menakutkan karena kita menghadapinya bersama.
+
+        <b>Nufus Aulia</b>, pacarku, istri masa depan ku kehadiranmu mengubah banyak hal dalam hidupku.  
+        ayang membuat hal sederhana terasa istimewa.  
+        ayang membuat aku ingin menjadi versi yang lebih baik dari diriku sendiri.
+
+        Aku mungkin tidak selalu pandai merangkai kata,  
+        tapi satu hal yang selalu pasti.
+        selama ada ayang di hidupku, aku tidak pernah benar-benar takut menghadapi apa pun.
+
+        Dan jika cerita ini harus berjalan panjang,  
+        aku ingin ayang tahu… aku ingin tetap menuliskannya bersama ayang. 🤍
+      </p>
+    </div>
+  </div>
+
+  <!-- LINK KE MENU -->
+  <div style="text-align:center; margin:50px 0;">
+    <a href="menu.html">
+      <button style="font-size:18px; padding:12px 30px;">Buka Love Menu❤️</button>
+    </a>
+  </div>
+
+</div>
+
+<div id="popup">
+  <div class="popup-content">
+    <p id="popupText"></p>
+    <button onclick="closeMessage()">Close</button>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const password="110523";
+const tanggalJadian="2023-05-11";
+const messages=[
+  "Semua bermula dari satu pertemuan sederhana.",
+  "Aku tetap memilih ayang, bahkan di hari yang sulit.",
+  "Kita tumbuh bersama, pelan tapi pasti.",
+  "Ayang adalah favoritku dalam segala versi.",
+  "Terima kasih sudah bertahan.",
+  "Masih di sini, masih percaya.",
+  "Setiap kenangan kita punya arti.",
+  "Dan aku ingin cerita ini terus berlanjut."
+];
+
+// ===== FUNCTIONS =====
+document.getElementById("pass").addEventListener("keypress",function(e){
+  if(e.key==="Enter"){checkPass();}
+});
+
+function checkPass(){
+  if(document.getElementById("pass").value===password){
+    document.getElementById("login").style.display="none";
+    document.getElementById("main").style.display="block";
+    calcStats();
+  }else{
+    alert("Password salah sayang");
+  }
+}
+
+function calcStats(){
+  let start=new Date(tanggalJadian);
+  setInterval(()=>{
+    let now=new Date();
+    let diff=now-start;
+    let days=Math.floor(diff/(1000*60*60*24));
+    let hours=Math.floor((diff/(1000*60*60))%24);
+    let minutes=Math.floor((diff/(1000*60))%60);
+    let seconds=Math.floor((diff/1000)%60);
+    document.getElementById("stats").innerText=
+      "Together for "+days+" days "+hours+" hours "+minutes+" minutes "+seconds+" seconds.";
+  },1000);
+}
+
+function showMessage(index){
+  document.getElementById("popupText").innerText=messages[index];
+  document.getElementById("popup").classList.add("active");
+}
+
+function closeMessage(){
+  document.getElementById("popup").classList.remove("active");
+}
+
+window.addEventListener("scroll",()=>{
+  const wrapper=document.querySelector(".secret-wrapper");
+  if(wrapper.getBoundingClientRect().top < window.innerHeight - 120){
+    wrapper.classList.add("show");
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About The Project</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Georgia', serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  color:#1b2b28;
+}
+
+/* Background */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:url("https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=2000&q=80") no-repeat center center/cover;
+  z-index:-2;
+  filter:brightness(0.9);
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:linear-gradient(to top, rgba(255,255,255,0.95), rgba(255,255,255,0.75));
+  z-index:-1;
+}
+
+.container{
+  background:rgba(255,255,255,0.9);
+  padding:60px;
+  max-width:600px;
+  border-radius:30px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.2);
+  backdrop-filter:blur(12px);
+}
+
+h1{
+  margin-bottom:25px;
+  font-weight:500;
+}
+
+p{
+  margin-bottom:15px;
+  line-height:1.6;
+  color:#444;
+}
+
+.signature{
+  margin-top:30px;
+  font-style:italic;
+  text-align:right;
+  color:#0f3d37;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>About This Project</h1>
+
+  <p>
+    Situs web ini dibuat sebagai pengalaman digital pribadi.
+    Situs ini menggabungkan interaksi, desain minimalis, dan struktur yang matang.
+    menggunakan layout rumah, karena menurut ku rumah terbaik ada di pacarku.
+  </p>
+
+  <p>
+   Konsep ini berfokus pada kesederhanaan dan kejelasan.
+   Nada hijau lembut melambangkan ketenangan dan keseimbangan,
+   sementara efek kaca memberikan tampilan modern dan elegan.
+  </p>
+
+  <p>
+   Setiap bagian dibangun dengan sengaja,
+   mulai dari elemen interaktif hingga penataan ruang.
+   saya membuat website ini untuk menunjukan ke pacar saya bagaimana arti keseriusan perasaan saya.
+  </p>
+
+  <div class="signature">
+    — Created by Sahrul Fahmi
+  </div>
+</div>
+
+</body>
+</html>

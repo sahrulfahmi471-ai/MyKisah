@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Menu</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Georgia',serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  color:#1f2937;
+  overflow-x:hidden;
+  min-height:100vh;
+  position:relative;
+}
+
+/* BACKGROUND */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80") no-repeat center center;
+  background-size:cover;
+  z-index:-2;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(4px);
+  z-index:-1;
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:60px 20px 10px;
+  font-size:30px;
+  font-weight:600;
+  letter-spacing:1px;
+  animation:fadeDown 0.8s ease;
+  color:#0f172a;
+}
+
+/* GRID */
+.cards-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:22px;
+  max-width:1000px;
+  margin:30px auto;
+  padding:0 20px;
+}
+
+/* CARD MINIMALIS */
+.card{
+  background:rgba(255,255,255,0.95);
+  border-radius:16px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+  cursor:pointer;
+  transition:0.25s ease;
+  text-align:center;
+  padding:14px 16px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:170px;
+  border:1px solid rgba(0,0,0,0.05);
+  position:relative;
+  overflow:hidden;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* GAMBAR RUMAH */
+.card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:80px;
+  background-size:cover;
+  background-position:center;
+  border-top-left-radius:16px;
+  border-top-right-radius:16px;
+  opacity:0.95;
+}
+
+/* macam macam rumah */
+.card:nth-child(1)::before{
+  background-image:url("https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80");
+}
+
+.card:nth-child(2)::before{
+  background-image:url("https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80");
+}
+
+.card:nth-child(3)::before{
+  background-image:url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80");
+}
+
+.card:nth-child(4)::before{
+  background-image:url("https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80");
+}
+
+.card:nth-child(5)::before{
+  background-image:url("https://images.unsplash.com/photo-1605146769289-440113cc3d00?auto=format&fit=crop&w=800&q=80");
+}
+
+.card:nth-child(6)::before{
+  background-image:url("https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=800&q=80");
+}
+
+/* isi card turun dikit */
+.card h3,
+.card button,
+.card .mood-bar,
+.card .mood-emoji{
+  margin-top:80px;
+  position:relative;
+  z-index:2;
+}
+
+.card h3{
+  font-size:15px;
+  margin-bottom:12px;
+}
+
+.card button{
+  padding:7px 18px;
+  font-size:12px;
+  border:none;
+  border-radius:25px;
+  background:#1f2937;
+  color:#ffffff;
+  cursor:pointer;
+  transition:0.3s ease;
+}
+
+.card button:hover{
+  background:#000000;
+}
+
+/* MOOD BAR */
+.mood-bar{
+  width:100%;
+  height:10px;
+  background:#e5e7eb;
+  border-radius:20px;
+  margin-top:10px;
+  overflow:hidden;
+}
+
+.mood-fill{
+  height:100%;
+  width:0%;
+  background:#111827;
+  border-radius:20px;
+  transition:width 1.2s ease;
+}
+
+.mood-emoji{
+  font-size:12px;
+  margin-top:8px;
+  color:#374151;
+}
+
+/* POPUP */
+#popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  visibility:hidden;
+  opacity:0;
+  transition:0.3s;
+  z-index:999;
+}
+
+#popup.active{
+  visibility:visible;
+  opacity:1;
+}
+
+.popup-content{
+  background:white;
+  padding:25px 20px;
+  border-radius:16px;
+  max-width:350px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,0.2);
+  animation:popUp 0.3s ease;
+}
+
+.popup-content button{
+  margin-top:15px;
+  background:#111827;
+  color:#ffffff;
+  border:none;
+  border-radius:20px;
+  padding:6px 18px;
+  cursor:pointer;
+}
+
+/* NAVIGATION */
+.navigation{
+  text-align:center;
+  margin:40px 0;
+}
+
+.next-btn, .back-btn{
+  font-size:14px;
+  padding:10px 24px;
+  margin:6px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+.next-btn{
+  background:#111827;
+  color:white;
+}
+
+.back-btn{
+  background:#e5e7eb;
+  color:#111827;
+}
+
+/* ANIMASI */
+@keyframes fadeDown{
+  from{opacity:0; transform:translateY(-20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes popUp{
+  from{transform:scale(0.9); opacity:0;}
+  to{transform:scale(1); opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<header>kilk sayanggg</header>
+
+<div class="cards-container">
+  <div class="card">
+    <h3>ayang sedih?</h3>
+    <button onclick="openWhen(0)">Buka</button>
+  </div>
+
+  <div class="card">
+    <h3>kita berantem</h3>
+    <button onclick="openWhen(1)">Buka</button>
+  </div>
+
+  <div class="card">
+    <h3>ayang kangen aku?</h3>
+    <button onclick="openWhen(2)">Buka</button>
+  </div>
+
+  <div class="card">
+    <h3>ayang gak pede?</h3>
+    <button onclick="openWhen(3)">Buka</button>
+  </div>
+
+  <div class="card">
+    <h3>cek mood ayang</h3>
+    <button onclick="checkMood()">Mood Hari Ini</button>
+    <div class="mood-bar">
+      <div class="mood-fill"></div>
+    </div>
+    <div class="mood-emoji"></div>
+  </div>
+
+  <div class="card">
+    <h3>siapa yang tahu kita paling baik?</h3>
+    <button onclick="startMiniQuiz()">Mulai Quiz</button>
+  </div>
+</div>
+
+<div class="navigation">
+  <a href="love-letter.html">
+    <button class="next-btn">Lanjut Sayang</button>
+  </a>
+
+  <a href="index.html">
+    <button class="back-btn">Kembali</button>
+  </a>
+</div>
+
+<div id="popup">
+  <div class="popup-content">
+    <p id="popupText"></p>
+    <button onclick="closeMessage()">Close</button>
+  </div>
+</div>
+
+<script>
+const openLetters=[
+  "Aku tahu ayang lelah. Tapi ayang tidak pernah sendirian.",
+  "Kita mungkin berbeda pendapat, tapi aku tidak pernah ingin kehilangan ayang.",
+  "Aku juga selalu merindukan ayang, bahkan dalam diam.",
+  "Ayang cukup. Ayang berharga. Jangan pernah meragukan itu."
+];
+
+const moodMessages=[
+  ["Ayangg keren, Cinta kita penuh❤️", 100],
+  ["Sedikit lagii pacarku🎀", 70],
+  ["Lanjut sayang jangan setengah🙂‍↔️", 50],
+  ["Butuh pelukan nih?🙏", 40],
+  ["Hari ini tricky, tapi jangan khawatir😶‍🌫️", 10]
+];
+
+const miniQuizQuestions=[
+  {q:"Ayangg masih sayang sama aku?", answer:true},
+  {q:"Ayangg kangen aku sekarang?", answer:true},
+  {q:"Ayangg pernah marah sama aku hari ini?", answer:false}
+];
+
+let miniQuizIndex=0;
+
+function openWhen(index){
+  document.getElementById("popupText").innerText=openLetters[index];
+  document.getElementById("popup").classList.add("active");
+}
+
+function closeMessage(){
+  document.getElementById("popup").classList.remove("active");
+}
+
+function checkMood(){
+  let rand=Math.floor(Math.random()*moodMessages.length);
+  let message=moodMessages[rand][0];
+  let percent=moodMessages[rand][1];
+  document.querySelector(".mood-fill").style.width=percent+"%";
+  document.querySelector(".mood-emoji").innerText=message;
+}
+
+function startMiniQuiz(){
+  miniQuizIndex=0;
+  showMiniQuizCard();
+}
+
+function showMiniQuizCard(){
+  if(miniQuizIndex >= miniQuizQuestions.length){
+    showPopup("Quiz selesai! Ayangg luar biasa!");
+    return;
+  }
+  const q = miniQuizQuestions[miniQuizIndex];
+  document.getElementById("popupText").innerHTML = `
+    <p>${q.q}</p>
+    <button style="margin:5px;padding:8px 20px;" onclick="answerMiniQuiz(true)">IYA</button>
+    <button style="margin:5px;padding:8px 20px;" onclick="answerMiniQuiz(false)">TIDAK</button>
+  `;
+  document.getElementById("popup").classList.add("active");
+}
+
+function answerMiniQuiz(userAnswer){
+  const q = miniQuizQuestions[miniQuizIndex];
+  if(userAnswer === q.answer){
+    showPopup("Yeay! Jawaban ayangg bener");
+  } else {
+    showPopup("Ups! Salah sayang, sini peluk");
+  }
+  miniQuizIndex++;
+  setTimeout(showMiniQuizCard, 800);
+}
+
+function showPopup(msg){
+  document.getElementById("popupText").innerText = msg;
+  document.getElementById("popup").classList.add("active");
+}
+</script>
+
+</body>
+</html>
